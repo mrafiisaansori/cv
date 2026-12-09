@@ -1,18 +1,15 @@
 "use client";
 
-import { Braces, Database, Network, ServerCog } from "lucide-react";
+import { Check, Download, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
+import MagneticButton from "./MagneticButton";
 import ScrollReveal from "./ScrollReveal";
+import SectionBackdrop from "./SectionBackdrop";
+import SectionHeading from "./SectionHeading";
 import Counter from "./Counter";
+import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skillCategories } from "@/data/skills";
-
-const icons = [
-  { label: "API", Icon: Network },
-  { label: "Database", Icon: Database },
-  { label: "Code", Icon: Braces },
-  { label: "System", Icon: ServerCog }
-];
 
 const techCount = skillCategories.reduce((total, category) => total + category.skills.length, 0);
 
@@ -20,71 +17,89 @@ export default function AboutSection() {
   const { t, language } = useLanguage();
 
   const stats = [
-    { value: 8, suffix: "+", label: language === "id" ? "Tahun Pengalaman" : "Years Experience" },
-    { value: projects.length, suffix: "+", label: language === "id" ? "Project Selesai" : "Projects Delivered" },
-    { value: techCount, suffix: "+", label: language === "id" ? "Teknologi Dikuasai" : "Technologies Mastered" }
+    { value: 8, label: language === "id" ? "Tahun Pengalaman" : "Years of experience" },
+    { value: projects.length, label: language === "id" ? "Project Selesai" : "Projects delivered" },
+    { value: techCount, label: language === "id" ? "Teknologi Dikuasai" : "Skills & tools" }
+  ];
+
+  const contacts = [
+    { label: language === "id" ? "Lokasi" : "Location", value: profile.location, Icon: MapPin },
+    { label: t.contact.email, value: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
+    { label: "WhatsApp", value: t.contact.whatsapp, href: profile.whatsapp, Icon: MessageCircle },
+    { label: "LinkedIn", value: "linkedin.com/in/rafiisa", href: profile.linkedin, Icon: Linkedin }
   ];
 
   return (
-    <section id="about" className="px-4 py-9 sm:py-12">
-      <div className="mx-auto max-w-6xl">
-        <ScrollReveal>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-brand dark:text-brandLight">
-            {t.about.eyebrow}
-          </p>
-          <h2 className="mt-3 max-w-3xl text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-[2.75rem]">
-            {t.about.title}
-          </h2>
-        </ScrollReveal>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <ScrollReveal className="rounded-3xl border border-black/[0.06] bg-white p-6 dark:border-white/[0.08] dark:bg-white/[0.03] sm:p-8">
-            <div className="space-y-5 text-[15px] leading-8 text-slate-600 dark:text-slate-300/90">
-              {t.about.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+    <section id="about" className="relative isolate py-16 sm:py-20">
+      <SectionBackdrop variant="about" />
+      <div className="wrap">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <div>
+            <SectionHeading label={t.about.eyebrow} title={t.about.title} />
+            <div className="mt-6 max-w-2xl space-y-4 text-[15px] leading-7 text-soft">
+              {t.about.paragraphs.map((paragraph, i) => (
+                <ScrollReveal key={paragraph} delay={0.14 + i * 0.08}>
+                  <p>{paragraph}</p>
+                </ScrollReveal>
               ))}
             </div>
-            <div className="mt-8 flex flex-wrap gap-2.5">
+            <ScrollReveal delay={0.3}>
+            <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {t.about.highlights.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-brand/20 bg-brand/[0.06] px-3.5 py-1.5 text-[13px] font-medium text-slate-700 dark:text-slate-200"
-                >
+                <li key={item} className="flex items-center gap-2.5 text-sm text-ink">
+                  <Check size={16} strokeWidth={1.5} className="flex-none text-brandHi" />
                   {item}
-                </span>
+                </li>
               ))}
-            </div>
-          </ScrollReveal>
+            </ul>
+            </ScrollReveal>
+            <ScrollReveal delay={0.38} className="mt-9">
+              <MagneticButton href={profile.cvUrl} download="Muhammad-Rafi-Isa-Ansori-CV.pdf">
+                {t.hero.downloadCv} <Download size={16} strokeWidth={1.5} />
+              </MagneticButton>
+            </ScrollReveal>
+          </div>
 
-          <ScrollReveal animation="slideLeft" className="grid grid-cols-2 gap-4">
-            {icons.map(({ label, Icon }) => (
-              <div
-                key={label}
-                className="group rounded-3xl border border-black/[0.06] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-brand dark:border-white/[0.08] dark:bg-white/[0.03]"
-              >
-                <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-brand/10 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white dark:bg-brand/15 dark:text-brandLight">
-                  <Icon size={20} />
-                </div>
-                <p className="text-lg font-bold text-slate-950 dark:text-white">{label}</p>
-                <p className="mt-2 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{t.about.cardText}</p>
-              </div>
-            ))}
+          <ScrollReveal delay={0.08} className="self-start">
+            <div className="rounded-2xl border border-line bg-surface p-2">
+              {contacts.map(({ label, value, href, Icon }) => {
+                const body = (
+                  <>
+                    <Icon size={20} strokeWidth={1.5} className="mt-0.5 flex-none text-brandHi" />
+                    <span className="min-w-0">
+                      <span className="block text-[13px] text-mute">{label}</span>
+                      <span className="mt-0.5 block break-words text-[15px] text-ink">{value}</span>
+                    </span>
+                  </>
+                );
+                const cls = "flex gap-4 rounded-xl px-4 py-4";
+                return href ? (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className={`${cls} transition-[background-color,transform] duration-200 hover:translate-x-0.5 hover:bg-raised`}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div key={label} className={cls}>
+                    {body}
+                  </div>
+                );
+              })}
+            </div>
           </ScrollReveal>
         </div>
 
-        {/* Animated stats */}
-        <ScrollReveal className="mt-6 grid gap-4 sm:grid-cols-3">
+        <ScrollReveal className="mt-14 grid divide-y divide-line rounded-2xl border border-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-3xl border border-black/[0.06] bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-brand dark:border-white/[0.08] dark:bg-white/[0.03]"
-            >
-              <p className="text-4xl font-extrabold tracking-tight text-gradient sm:text-5xl">
-                <Counter to={stat.value} suffix={stat.suffix} />
+            <div key={stat.label} className="px-6 py-6">
+              <p className="font-mono text-4xl tabular-nums text-ink">
+                <Counter to={stat.value} suffix="+" />
               </p>
-              <p className="mt-2 text-[13px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                {stat.label}
-              </p>
+              <p className="mt-2 text-[13px] text-soft">{stat.label}</p>
             </div>
           ))}
         </ScrollReveal>

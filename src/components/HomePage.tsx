@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
-import AnimatedBackground from "@/components/AnimatedBackground";
+import Splash from "@/components/Splash";
+import TechBackground from "@/components/TechBackground";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -20,19 +21,7 @@ const ContactSection = dynamic(() => import("@/components/ContactSection"), { ss
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
 
 function SectionLoader() {
-  return (
-    <section className="px-4 py-9 sm:py-12" aria-hidden>
-      <div className="mx-auto max-w-6xl">
-        <div className="h-4 w-32 rounded-full bg-brand/10" />
-        <div className="mt-4 h-9 max-w-xl rounded-2xl bg-black/[0.04] dark:bg-white/[0.06]" />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="h-32 rounded-3xl bg-black/[0.035] dark:bg-white/[0.04]" />
-          <div className="h-32 rounded-3xl bg-black/[0.035] dark:bg-white/[0.04]" />
-          <div className="h-32 rounded-3xl bg-black/[0.035] dark:bg-white/[0.04]" />
-        </div>
-      </div>
-    </section>
-  );
+  return <div className="min-h-[60vh]" aria-hidden />;
 }
 
 export default function HomePage() {
@@ -76,8 +65,10 @@ export default function HomePage() {
 
   return (
     <LanguageProvider>
-      <AnimatedBackground />
+      <Splash />
+      <TechBackground />
       <Navbar />
+      <div className="relative z-10">
       <main>
         <HeroSection />
         <AboutSection />
@@ -89,6 +80,7 @@ export default function HomePage() {
         <ContactSection />
       </main>
       <Footer />
+      </div>
     </LanguageProvider>
   );
 }

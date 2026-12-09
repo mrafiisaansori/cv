@@ -12,24 +12,24 @@ export const translations = {
       contact: "Contact"
     },
     hero: {
-      badge: "Available for Collaboration",
+      badge: "Open to collaboration",
       role: "Software Engineer",
-      tagline: "Experienced Software Engineer Delivering Innovative Solutions Across Diverse Projects",
+      tagline: "Software engineer with eight years of experience building solutions for a wide range of projects",
       description:
-        "I build and maintain scalable web applications, enterprise integrations, and data-driven systems for business operations.",
+        "I build and maintain web applications, enterprise integrations, and data systems that keep business operations running.",
       viewProjects: "View Projects",
       contactMe: "Contact Me",
       downloadCv: "Download CV",
-      stats: ["8+ Years Experience", "10+ Portfolio Projects"],
+      stats: ["8+ Years of experience", "10+ Portfolio projects"],
       cardTitle: "Software Engineer",
-      cardText: "Full stack development, enterprise integration, and database-driven systems."
+      cardText: "Full stack development, enterprise integration, and database systems."
     },
     about: {
       eyebrow: "About Me",
-      title: "Reliable enterprise systems with clean, maintainable engineering.",
+      title: "Enterprise systems that are reliable and easy to maintain.",
       paragraphs: [
-        "As a Software Engineer at Integrasi Logistik Cipta Solusi, I contribute to the seamless integration of critical systems like P-Fuel with SAP, ensuring accurate synchronization of financial and inventory data. My role emphasizes maintaining system reliability, resolving technical issues, and improving operational efficiency through real-time data accessibility.",
-        "With over eight years of experience in software development, I design scalable and efficient systems that meet user needs. My expertise spans system analysis, maintenance, and database management, with a strong focus on practical solutions for enterprise-level projects."
+        "I'm a Software Engineer at Integrasi Logistik Cipta Solusi, where I connect critical systems such as P-Fuel to SAP so that financial and inventory data stay accurate and in sync. Day to day, I keep these systems reliable, fix technical issues, and make real-time data easier to reach so operations run more efficiently.",
+        "I have more than eight years of experience in software development, designing systems that are efficient, scalable, and fit what users actually need. My work covers system analysis, maintenance, and database management, and I focus on practical solutions for enterprise projects."
       ],
       highlights: [
         "Full Stack Development",
@@ -38,25 +38,25 @@ export const translations = {
         "Enterprise Application",
         "Maintenance & Troubleshooting"
       ],
-      cardText: "Integration-ready architecture for production workflows."
+      cardText: "Architecture built to fit into existing production workflows."
     },
     sections: {
-      experienceEyebrow: "Career Journey",
-      experienceTitle: "Engineering experience across enterprise systems",
+      experienceEyebrow: "Career",
+      experienceTitle: "Years of building and maintaining enterprise systems",
       experienceSummary:
-        "Enterprise development, system integration, database operations, and long-term application maintenance.",
+        "Enterprise development, system integration, database work, and long-term application maintenance.",
       skillsEyebrow: "Skills / Tech Stack",
-      skillsTitle: "Practical stack for production systems",
+      skillsTitle: "The stack I use for production systems",
       portfolioEyebrow: "Portfolio",
-      portfolioTitle: "Selected projects, integration workflows, and product platforms.",
+      portfolioTitle: "Selected projects across integrations, enterprise systems, and products.",
       certificationEyebrow: "Certifications",
-      certificationTitle: "Validated learning and professional growth",
-      certificationText: "Selected certifications from professional training and technical skill assessments.",
+      certificationTitle: "Certifications and training I've completed",
+      certificationText: "A selection of certificates from training courses and technical skill assessments.",
       certificationButton: "View Certifications",
       certificateButton: "View Certificate",
       educationEyebrow: "Education",
       contactEyebrow: "Contact",
-      contactTitle: "Let's discuss systems, products, and integration work."
+      contactTitle: "Let's talk about systems, products, and integration work."
     },
     portfolio: {
       viewDetail: "View Portfolio",
@@ -64,7 +64,7 @@ export const translations = {
       techStack: "Tech Stack",
       keyFeatures: "Key Features",
       visitWebsite: "Visit Website",
-      inactiveUrl: "URL is not active",
+      inactiveUrl: "This link is not active",
       closeNotification: "Close notification",
       liveDemo: "Live Demo",
       sourceCode: "Source Code",

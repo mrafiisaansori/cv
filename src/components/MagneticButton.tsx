@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type MagneticButtonProps = {
+type ButtonProps = {
   children: ReactNode;
   href?: string;
   onClick?: () => void;
@@ -13,6 +13,7 @@ type MagneticButtonProps = {
   download?: boolean | string;
 };
 
+// Name kept for existing imports; it is the shared button.
 export default function MagneticButton({
   children,
   href,
@@ -22,35 +23,26 @@ export default function MagneticButton({
   type = "button",
   target,
   download
-}: MagneticButtonProps) {
+}: ButtonProps) {
   const base =
-    "group/btn inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold tracking-tight transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent motion-safe:hover:-translate-y-0.5 active:translate-y-0";
+    "group/btn inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-[background-color,border-color,transform] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
   const styles = {
-    primary:
-      "bg-brand text-white shadow-brand hover:bg-brandDark",
-    secondary:
-      "border border-black/10 bg-white text-slate-900 hover:border-brand/40 dark:border-white/12 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.1]",
-    ghost:
-      "border border-black/10 bg-transparent text-slate-700 hover:border-brand/30 hover:bg-brand/[0.04] hover:text-brand dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
+    primary: "bg-brand text-white hover:bg-[#3a82f5]",
+    secondary: "border border-white/20 bg-white/[0.04] text-ink hover:border-brandHi/60 hover:bg-white/[0.08]",
+    ghost: "border border-line text-soft hover:border-brandHi/50 hover:text-ink"
   };
 
   if (href) {
     return (
-      <Link
-        href={href}
-        target={target}
-        download={download}
-        onClick={onClick}
-        className={cn(base, styles[variant], className)}
-      >
-        <span className="flex items-center gap-2">{children}</span>
+      <Link href={href} target={target} download={download} onClick={onClick} className={cn(base, styles[variant], className)}>
+        {children}
       </Link>
     );
   }
 
   return (
     <button type={type} onClick={onClick} className={cn(base, styles[variant], className)}>
-      <span className="flex items-center gap-2">{children}</span>
+      {children}
     </button>
   );
 }

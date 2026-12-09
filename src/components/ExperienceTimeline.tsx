@@ -1,105 +1,79 @@
 "use client";
 
-import { BriefcaseBusiness, CalendarDays, MapPin, Building2, ChevronRight } from "lucide-react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { MapPin } from "lucide-react";
+import { useRef } from "react";
 import { experiences } from "@/data/experience";
 import { useLanguage } from "./LanguageProvider";
 import ScrollReveal from "./ScrollReveal";
+import SectionBackdrop from "./SectionBackdrop";
+import SectionHeading from "./SectionHeading";
 
 export default function ExperienceTimeline() {
   const { language, t } = useLanguage();
+  const listRef = useRef<HTMLOListElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 55%"] });
 
   return (
-    <section id="experience" className="px-4 py-9 sm:py-12">
-      <div className="mx-auto max-w-5xl">
-        <ScrollReveal>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-brand dark:text-brandLight">
-            {t.sections.experienceEyebrow}
-          </p>
-          <div className="mt-3 grid gap-4 lg:grid-cols-[0.85fr_1fr] lg:items-end">
-            <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:text-[2.5rem]">
-              {t.sections.experienceTitle}
-            </h2>
-            <p className="max-w-2xl text-[15px] leading-7 text-slate-500 dark:text-slate-400">
-              {t.sections.experienceSummary}
-            </p>
-          </div>
-        </ScrollReveal>
+    <section id="experience" className="relative isolate py-16 sm:py-20">
+      <SectionBackdrop variant="experience" />
+      <div className="wrap">
+        <div className="grid gap-4 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:gap-16">
+          <SectionHeading label={t.sections.experienceEyebrow} title={t.sections.experienceTitle} />
+          <ScrollReveal delay={0.14}>
+            <p className="max-w-lg text-[15px] leading-7 text-soft">{t.sections.experienceSummary}</p>
+          </ScrollReveal>
+        </div>
 
-        <div className="relative mt-14">
-          <div className="absolute bottom-4 left-[15px] top-3 w-px bg-gradient-to-b from-brand via-violet/50 to-transparent md:left-[19px]" />
-
-          <div className="space-y-6">
-            {experiences.map((experience, index) => (
-              <ScrollReveal key={`${experience.role}-${experience.company}`} animation="fadeUp" delay={index * 0.06}>
-                <div className="relative pl-10 md:pl-14">
-                  <span className="absolute left-0 top-6 grid h-8 w-8 place-items-center rounded-full border border-brand/30 bg-white shadow-sm dark:bg-[#0d0d18] md:left-1 md:h-9 md:w-9">
-                    {index === 0 ? (
-                      <span className="relative flex h-2.5 w-2.5">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
-                        <span className="relative h-2.5 w-2.5 rounded-full bg-brand" />
-                      </span>
-                    ) : (
-                      <span className="h-2 w-2 rounded-full bg-violet/70" />
+        <ol ref={listRef} className="relative mt-12 space-y-4 pl-6 sm:pl-10">
+          <span aria-hidden className="absolute left-0 top-0 h-full w-px bg-line" />
+          <motion.span
+            aria-hidden
+            style={{ scaleY: reduce ? 1 : scrollYProgress }}
+            className="absolute left-0 top-0 h-full w-px origin-top bg-brandHi"
+          />
+          {experiences.map((experience, index) => (
+            <ScrollReveal key={`${experience.role}-${experience.company}`} delay={index * 0.05}>
+              <li className="relative list-none">
+                <span
+                  className={`tl-dot absolute -left-[29px] top-7 h-2.5 w-2.5 rounded-full border-2 border-bg sm:-left-[45px] ${
+                    index === 0 ? "bg-brandHi" : "bg-[#35527c]"
+                  }`}
+                />
+                <article className="grid gap-6 rounded-2xl border border-line bg-surface p-6 lift md:grid-cols-[220px_1fr] md:gap-10 md:p-8">
+                  <div className="font-mono text-[13px] leading-6">
+                    <p className="text-ink">{experience.period}</p>
+                    {experience.duration && <p className="text-mute">{experience.duration}</p>}
+                    {experience.location && (
+                      <p className="mt-3 flex items-start gap-1.5 font-sans text-soft">
+                        <MapPin size={14} strokeWidth={1.5} className="mt-1 flex-none" />
+                        {experience.location[language]}
+                      </p>
                     )}
-                  </span>
+                  </div>
 
-                  <article className="overflow-hidden rounded-3xl border border-black/[0.06] bg-white transition-colors duration-200 hover:border-brand/30 dark:border-white/[0.08] dark:bg-white/[0.03]">
-                    <div className="flex flex-col gap-4 border-b border-black/[0.05] p-5 dark:border-white/[0.06] sm:flex-row sm:items-start sm:justify-between sm:p-6">
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-brand/12 px-3 py-1 text-xs font-semibold text-brand dark:text-brandLight">
-                            {experience.role}
-                          </span>
-                          {experience.type && (
-                            <span className="rounded-full bg-sky/15 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky">
-                              {experience.type}
-                            </span>
-                          )}
-                          {experience.workMode && (
-                            <span className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-slate-500 dark:border-white/10 dark:text-slate-300">
-                              {experience.workMode}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="mt-3 flex items-center gap-2 text-xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-2xl">
-                          <Building2 size={18} className="flex-none text-brand dark:text-brandLight" />
-                          {experience.company}
-                        </h3>
-                        <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-slate-500 dark:text-slate-300">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-black/[0.02] px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.04]">
-                            <CalendarDays size={13} /> {experience.period}
-                          </span>
-                          {experience.duration && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-black/[0.02] px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.04]">
-                              <BriefcaseBusiness size={13} /> {experience.duration}
-                            </span>
-                          )}
-                          {experience.location && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-black/[0.02] px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.04]">
-                              <MapPin size={13} /> {experience.location[language]}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      <span className="hidden shrink-0 bg-gradient-to-br from-brand/30 to-violet/20 bg-clip-text text-3xl font-extrabold text-transparent sm:block">
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    <ul className="grid gap-2.5 p-5 sm:p-6">
+                  <div>
+                    <h3 className="text-xl font-medium text-ink">{experience.company}</h3>
+                    <p className="mt-1.5 text-[15px] text-brandHi">
+                      {experience.role}
+                      {experience.type && <span className="text-soft"> · {experience.type}</span>}
+                      {experience.workMode && <span className="text-soft"> · {experience.workMode}</span>}
+                    </p>
+                    <ul className="mt-5 space-y-2.5">
                       {experience.responsibilities[language].map((item) => (
-                        <li key={item} className="flex gap-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                          <ChevronRight size={16} className="mt-0.5 flex-none text-brand dark:text-brandLight" />
+                        <li key={item} className="flex gap-3 text-[15px] leading-7 text-soft">
+                          <span className="mt-3 h-px w-3 flex-none bg-brandHi/70" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
-                  </article>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
+                  </div>
+                </article>
+              </li>
+            </ScrollReveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

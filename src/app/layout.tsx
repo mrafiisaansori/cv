@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap"
-});
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const siteUrl = "https://mrafiisa.vercel.app";
 const siteName = "Muhammad Rafi Isa Ansori";
@@ -23,7 +19,7 @@ const nameVariations = [
 
 const seoTitle = "Muhammad Rafi Isa Ansori — Web Developer & Software Engineer";
 const seoDescription =
-  "Muhammad Rafi Isa Ansori (Rafi Isa) — Web Developer & Software Engineer di Surabaya, Indonesia. Full stack web development, integrasi sistem enterprise (SAP), database management, dan jasa pembuatan web profesional yang cepat, modern, dan scalable.";
+  "Muhammad Rafi Isa Ansori (Rafi Isa) — Web Developer & Software Engineer di Malang, Indonesia. Full stack web development, integrasi sistem enterprise (SAP), database management, dan jasa pembuatan web profesional yang cepat, modern, dan scalable.";
 
 const seoKeywords = [
   "Muhammad Rafi Isa Ansori",
@@ -35,7 +31,7 @@ const seoKeywords = [
   "Rafi Isa Ansori",
   "Web Developer",
   "Web Developer Indonesia",
-  "Web Developer Surabaya",
+  "Web Developer Malang",
   "Jasa Pembuatan Web",
   "Jasa Pembuatan Website",
   "Jasa Web Developer",
@@ -48,7 +44,7 @@ const seoKeywords = [
   "SAP Integration",
   "Database Management",
   "Portfolio Developer Indonesia",
-  "Surabaya Software Engineer"
+  "Malang Software Engineer"
 ];
 
 export const metadata: Metadata = {
@@ -82,7 +78,7 @@ export const metadata: Metadata = {
     siteName,
     images: [
       {
-        url: "/profile/profileku.png",
+        url: "/profile/profil.jpg",
         width: 1200,
         height: 630,
         alt: "Muhammad Rafi Isa Ansori - Web Developer & Software Engineer"
@@ -93,7 +89,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seoTitle,
     description: seoDescription,
-    images: ["/profile/profileku.png"]
+    images: ["/profile/profil.jpg"]
   },
   robots: {
     index: true,
@@ -107,6 +103,8 @@ export const metadata: Metadata = {
     }
   }
 };
+
+export const viewport = { themeColor: "#060f1e" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const structuredData = {
@@ -123,7 +121,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         jobTitle: ["Web Developer", "Software Engineer", "Full Stack Developer"],
         description: seoDescription,
         url: siteUrl,
-        image: `${siteUrl}/profile/profileku.png`,
+        image: `${siteUrl}/profile/profil.jpg`,
         email: "mailto:rafiisaansori@gmail.com",
         sameAs: ["https://www.linkedin.com/in/rafiisa/"],
         worksFor: {
@@ -146,7 +144,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         ],
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Surabaya",
+          addressLocality: "Malang",
           addressRegion: "East Java",
           addressCountry: "ID"
         }
@@ -169,7 +167,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "Jasa pembuatan website dan aplikasi web profesional: company profile, sistem informasi, integrasi enterprise, dan platform custom yang cepat, modern, dan responsive.",
         serviceType: ["Jasa Pembuatan Web", "Web Development", "Software Development"],
         url: siteUrl,
-        image: `${siteUrl}/profile/profileku.png`,
+        image: `${siteUrl}/profile/profil.jpg`,
         provider: { "@id": `${siteUrl}/#person` },
         areaServed: {
           "@type": "Country",
@@ -180,13 +178,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     ]
   };
 
-  const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
-
   return (
-    <html lang="en" className={poppins.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" className={`${sans.variable} ${mono.variable} font-sans`} suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"

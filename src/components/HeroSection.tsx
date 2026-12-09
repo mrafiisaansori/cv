@@ -1,103 +1,138 @@
 "use client";
 
-import { ArrowRight, Code2, Download, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 import { useLanguage } from "./LanguageProvider";
 import MagneticButton from "./MagneticButton";
 
+const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+// Soft edge on the left and bottom so the cutout melts into the blue backdrop.
+const fade: React.CSSProperties = {
+  maskImage: "linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 18%)",
+  maskComposite: "intersect",
+  WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 18%)",
+  WebkitMaskComposite: "source-in"
+};
+const portrait = "h-[50svh] w-auto max-w-full lg:h-[min(84svh,780px)]";
+
 export default function HeroSection() {
   const { t } = useLanguage();
   const [imageError, setImageError] = useState(false);
+  const [video, setVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    // ponytail: VP9 alpha WebM is not rendered by WebKit (Safari, every iOS browser), so they keep the still cutout.
+    const webkit = /iP(hone|ad|od)|^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+    setVideo(!webkit && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  const [first, second, ...rest] = profile.name.split(" ");
 
   return (
-    <section id="home" className="relative overflow-hidden px-4 pb-8 pt-24 sm:pb-10 sm:pt-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="relative z-10 animate-fade-up">
-          <div className="mb-5 inline-flex items-center gap-2 text-[13px] font-medium text-slate-600 dark:text-slate-300">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-70 motion-safe:animate-ping" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            </span>
-            {t.hero.badge}
-          </div>
+    <section id="home" className="relative isolate overflow-hidden">
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <div className="hero-glow" />
+        <div className="hero-grid" />
+        <Image
+          src="/images/circuit.svg"
+          alt=""
+          width={1600}
+          height={900}
+          unoptimized
+          priority
+          className="absolute right-0 top-0 hidden h-full w-[62%] object-cover opacity-50 [mask-image:linear-gradient(to_left,#000_25%,transparent)] md:block"
+        />
+      </div>
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-bg to-transparent" />
 
-          <h1 className="text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-slate-950 dark:text-white sm:text-6xl lg:text-[4.2rem]">
-            {profile.name.split(" ").slice(0, 2).join(" ")}{" "}
-            <span className="text-gradient">{profile.name.split(" ").slice(2).join(" ")}</span>
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-8 pt-24 lg:min-h-[min(88svh,780px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-12 lg:pt-20">
+        <div className="max-w-[34rem] pb-12 lg:pb-0">
+          <p className="rise inline-flex items-center gap-2 text-[13px] text-soft" style={step(0)}>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            {t.hero.badge}
+          </p>
+
+          <h1
+            className="rise mt-6 text-[2.5rem] font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.75rem]"
+            style={step(1)}
+          >
+            {first} {second}
+            <span className="block">{rest.join(" ")}</span>
           </h1>
 
-          <p className="mt-5 text-xl font-semibold text-brand dark:text-brandLight sm:text-2xl">
+          <p className="rise mt-4 text-xl font-medium text-brandHi sm:text-2xl" style={step(2)}>
             {t.hero.role}
           </p>
-          <p className="mt-5 max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300/90 sm:text-[1.05rem]">
-            {t.hero.tagline}
-          </p>
-          <p className="mt-3 max-w-xl text-[15px] leading-7 text-slate-500 dark:text-slate-400">
+
+          <p className="rise mt-8 text-base leading-7 text-soft sm:text-[17px]" style={step(3)}>
             {t.hero.description}
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="rise mt-10 flex flex-wrap gap-3" style={step(4)}>
             <MagneticButton href="#portfolio">
               {t.hero.viewProjects}
-              <ArrowRight size={17} className="transition-transform group-hover/btn:translate-x-0.5" />
+              <ArrowRight size={16} strokeWidth={1.5} />
             </MagneticButton>
-            <MagneticButton href={profile.cvUrl} download="Muhammad-Rafi-Isa-Ansori-CV.pdf" variant="secondary">
-              {t.hero.downloadCv} <Download size={16} />
-            </MagneticButton>
-            <MagneticButton href="#contact" variant="ghost">
-              {t.hero.contactMe} <Mail size={16} />
+            <MagneticButton href="#contact" variant="secondary">
+              <Mail size={16} strokeWidth={1.5} />
+              {t.hero.contactMe}
             </MagneticButton>
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[320px] animate-fade-up [animation-delay:120ms]">
-          <div className="group relative overflow-hidden rounded-3xl bg-white shadow-lg transition-transform duration-700 ease-out hover:scale-[1.02] dark:bg-zinc-900 dark:shadow-2xl dark:shadow-black/80">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src={imageError ? profile.fallbackImage : profile.image}
-                alt={profile.name}
-                fill
-                priority
-                unoptimized={imageError}
-                sizes="(max-width: 768px) 86vw, 420px"
-                className="object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                onError={() => setImageError(true)}
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 to-transparent" />
-              <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white shadow-brand">
-                <Code2 size={19} strokeWidth={2.2} />
-              </span>
-              <h2 className="absolute bottom-4 left-5 text-2xl font-semibold text-white drop-shadow-lg">
-                {profile.name}
-              </h2>
-            </div>
-            <div className="flex items-center justify-between p-4">
-              <div>
-                <p className="text-sm font-medium text-slate-700 dark:text-zinc-200">{profile.role}</p>
-                <p className="text-xs text-slate-500 dark:text-zinc-500">{profile.location}</p>
-              </div>
-              <a
-                href="#contact"
-                className="rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white transition-transform duration-300 hover:scale-105 active:scale-95 dark:bg-zinc-800"
-              >
-                {t.hero.contactMe}
-              </a>
-            </div>
-          </div>
-
-          <div className="relative z-10 mt-4 grid grid-cols-2 gap-2.5">
-            {t.hero.stats.map((stat) => (
-              <div
-                key={stat}
-                className="rounded-2xl border border-black/[0.06] bg-white p-3 text-center text-[12px] font-semibold leading-snug text-slate-700 dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-slate-200"
-              >
-                {stat}
-              </div>
-            ))}
-          </div>
+        {/* On small screens the portrait comes first. The clip starts with the entrance animation so it is not spent behind the splash. */}
+        <div
+          className="rise order-first flex justify-center lg:order-none lg:justify-end"
+          style={step(2)}
+          onAnimationStart={() => videoRef.current?.play().catch(() => {})}
+        >
+          {video ? (
+            <video
+              ref={videoRef}
+              src={profile.video}
+              poster={profile.videoPoster}
+              width={720}
+              height={1080}
+              muted
+              playsInline
+              preload="auto"
+              aria-label={profile.name}
+              className={`aspect-[2/3] ${portrait}`}
+              style={fade}
+            />
+          ) : (
+            <Image
+              src={imageError ? profile.fallbackImage : profile.image}
+              alt={profile.name}
+              width={720}
+              height={1080}
+              priority
+              quality={95}
+              unoptimized={imageError}
+              sizes="(max-width: 1024px) 50svh, 480px"
+              className={portrait}
+              style={fade}
+              onError={() => setImageError(true)}
+            />
+          )}
         </div>
+      </div>
+
+      <div className="rise wrap" style={step(5)}>
+        <dl className="flex flex-wrap items-baseline gap-x-12 gap-y-2 border-t border-line py-6">
+          {t.hero.stats.map((stat) => {
+            const [figure, ...label] = stat.split(" ");
+            return (
+              <div key={stat} className="flex items-baseline gap-3">
+                <dt className="font-mono text-xl tabular-nums text-ink">{figure}</dt>
+                <dd className="text-[13px] text-soft">{label.join(" ")}</dd>
+              </div>
+            );
+          })}
+        </dl>
       </div>
     </section>
   );

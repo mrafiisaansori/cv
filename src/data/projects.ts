@@ -24,7 +24,7 @@ export const projects: Project[] = [
     title: "P-Fuel / Fuel Management System",
     category: "Enterprise Web Application",
     description: {
-      en: "Fuel management system for online fuel request submission, stock distribution, SAP integration, usage analytics dashboard, and real-time fueling realization via IoT integration.",
+      en: "A fuel management system where users submit fuel requests online. It handles stock distribution, integrates with SAP, includes a usage analytics dashboard, and records fueling in real time through IoT integration.",
       id: "Sistem manajemen bahan bakar untuk pengajuan permintaan BBM online, distribusi stok, integrasi SAP, dashboard analitik penggunaan, dan realisasi pengisian BBM real-time melalui integrasi IoT."
     },
     image: "/projects/pfuel.png",
@@ -34,14 +34,14 @@ export const projects: Project[] = [
       en: ["Online fuel request", "Stock distribution", "SAP synchronization", "Usage analytics", "IoT fueling realization"],
       id: ["Permintaan BBM online", "Distribusi stok", "Sinkronisasi SAP", "Analitik penggunaan", "Realisasi pengisian IoT"]
     },
-    url : "https://fuel.lamongenergi.co.id/",
+    url : "https://fuel.pel.co.id/",
   },
   {
     slug: "apbs",
     title: "APBS Integrated Service",
     category: "Enterprise Integration System",
     description: {
-      en: "Integrated service system for transaction request submission, multi-level request approval workflow, SAP-integrated billing, user access management, and cross-system integration with other Pelindo applications.",
+      en: "An integrated service system for submitting transaction requests, with a multi-level approval workflow, billing integrated with SAP, and user access management. It also connects to other Pelindo applications.",
       id: "Sistem layanan terintegrasi untuk pengajuan permintaan transaksi, alur persetujuan berjenjang, penagihan terintegrasi SAP, manajemen akses pengguna, dan integrasi lintas sistem dengan aplikasi Pelindo lainnya."
     },
     image: "/projects/apbs.png",
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     title: "Company Profile - Pelindo Sinergi Lokaseva",
     category: "Company Profile Web Application",
     description: {
-      en: "Corporate profile website containing company information, services, investor information, facilities, area coverage, subsidiaries, and public information.",
+      en: "The corporate website of Pelindo Sinergi Lokaseva. It covers company information, services, investor information, facilities, area coverage, subsidiaries, and public information.",
       id: "Website company profile yang memuat informasi perusahaan, layanan, informasi investor, fasilitas, cakupan wilayah, anak perusahaan, dan informasi publik."
     },
     image: "/projects/company-profile-pelindo.png",
@@ -71,11 +71,28 @@ export const projects: Project[] = [
     url : "https://pelindosinergilokaseva.co.id/",
   },
   {
+    slug: "malang-travelista",
+    title: "Malang Travelista - Tour Operator Website",
+    category: "Tour Operator Website",
+    description: {
+      en: "A website for a responsible tour operator in Malang, East Java. It showcases featured destinations, three tour programs (Java Journey, Edutrip, and Mountain Experience), and travel guide articles, with content in Indonesian and English and a trip planning page that links to WhatsApp.",
+      id: "Website company profile untuk tour operator yang bertanggung jawab di Malang, Jawa Timur. Menampilkan destinasi unggulan, tiga program wisata (Java Journey, Edutrip, dan Mountain Experience), artikel panduan perjalanan, konten dwibahasa ID/EN, dan halaman perencanaan trip dengan kontak WhatsApp."
+    },
+    image: "/projects/malang-travelista.png",
+    techStack: ["React", "Vite"],
+    role: "Web Developer",
+    features: {
+      en: ["Destination pages", "Tour programs", "Travel guide articles", "Bilingual ID / EN", "Trip planning via WhatsApp"],
+      id: ["Halaman destinasi", "Program wisata", "Artikel panduan perjalanan", "Dwibahasa ID / EN", "Perencanaan trip via WhatsApp"]
+    },
+    url: "https://malangtravelista.id/"
+  },
+  {
     slug: "linkatalog",
     title: "Linkatalog.id - Online Catalog with WhatsApp Checkout",
     category: "SaaS / Online Catalog",
     description: {
-      en: "Online catalog platform for products and services. Users can share one catalog link, customers can browse products, add items to cart, and checkout through WhatsApp.",
+      en: "An online catalog platform for products and services. A seller shares a single catalog link, and customers can browse products, add items to a cart, and check out through WhatsApp.",
       id: "Platform katalog online untuk produk dan jasa. Pengguna dapat membagikan satu tautan katalog, pelanggan dapat menjelajah produk, menambahkan item ke keranjang, dan checkout melalui WhatsApp."
     },
     image: "/projects/linkatalog.png",
@@ -92,7 +109,7 @@ export const projects: Project[] = [
     title: "Clinic Management System",
     category: "Healthcare Web Application",
     description: {
-      en: "Clinic management system with patient registration, digital queue, electronic medical records, BPJS API integration, pharmacy management, billing, financial module, dashboard, and reporting.",
+      en: "A clinic management system covering patient registration, a digital queue, electronic medical records, BPJS API integration, pharmacy management, billing, finance, a dashboard, and reporting.",
       id: "Sistem manajemen klinik dengan pendaftaran pasien, antrean digital, rekam medis elektronik, integrasi API BPJS, manajemen farmasi, penagihan, modul keuangan, dashboard, dan pelaporan."
     },
     image: "/projects/clinic-management.png",
@@ -109,7 +126,7 @@ export const projects: Project[] = [
     title: "Point of Sales System",
     category: "POS Web Application",
     description: {
-      en: "Point of Sales application for sales processing, inventory management, customer management, reporting, analytics, and user access control.",
+      en: "A Point of Sales application for processing sales, managing inventory and customers, and viewing reports and analytics, with user access control.",
       id: "Aplikasi Point of Sales untuk pemrosesan penjualan, manajemen inventori, manajemen pelanggan, pelaporan, analitik, dan kontrol akses pengguna."
     },
     image: "/projects/pos.png",
@@ -126,7 +143,7 @@ export const projects: Project[] = [
     title: "HRIS - Human Resource Information System",
     category: "HR Information System",
     description: {
-      en: "Human Resource Information System for employee data management, attendance tracking, payroll, document management, and organizational structure with human-centered workflows.",
+      en: "An HR information system for managing employee data, tracking attendance, running payroll, handling documents, and maintaining the organizational structure, with workflows designed around its users.",
       id: "Sistem Informasi SDM (HRIS) untuk manajemen data karyawan, pencatatan absensi, penggajian, manajemen dokumen, dan struktur organisasi dengan alur kerja yang berpusat pada pengguna."
     },
     image: "/projects/hris.png",
@@ -143,7 +160,7 @@ export const projects: Project[] = [
     title: "Alumni Portal",
     category: "Alumni Information System",
     description: {
-      en: "Alumni portal for registration form, data management, WhatsApp gateway integration, login activity, reporting, and alumni mapping.",
+      en: "An alumni portal with a registration form, data management, WhatsApp gateway integration, login activity tracking, reporting, and an alumni map.",
       id: "Portal alumni untuk formulir pendaftaran, manajemen data, integrasi WhatsApp gateway, aktivitas login, pelaporan, dan pemetaan alumni."
     },
     image: "/projects/alumni.png",
@@ -160,7 +177,7 @@ export const projects: Project[] = [
     title: "Financial Integration System",
     category: "Financial Management System",
     description: {
-      en: "Financial integration system with budget planning module, approval workflow, fund disbursement tracking, realization, payment management, and reporting system.",
+      en: "A financial integration system with modules for budget planning, approval workflow, fund disbursement tracking, realization, and payment management, plus reporting.",
       id: "Sistem integrasi keuangan dengan modul perencanaan anggaran, alur persetujuan, pelacakan pencairan dana, realisasi, manajemen pembayaran, dan sistem pelaporan."
     },
     image: "/projects/financial-integration.png",
@@ -177,7 +194,7 @@ export const projects: Project[] = [
     title: "Innovation Event Web Platform",
     category: "Event Management System",
     description: {
-      en: "Web platform for innovation event management including participant registration, initial screening, reviewer assignment, innovation assessment, and result announcement.",
+      en: "A web platform for running innovation events: participant registration, initial screening, reviewer assignment, innovation assessment, and announcing the results.",
       id: "Platform web untuk manajemen acara inovasi mencakup pendaftaran peserta, penyaringan awal, penugasan reviewer, penilaian inovasi, dan pengumuman hasil."
     },
     image: "/projects/invent.png",
@@ -194,7 +211,7 @@ export const projects: Project[] = [
     title: "Open Recruitment Web Portal",
     category: "Recruitment Management System",
     description: {
-      en: "Open recruitment portal for online registration, document upload, admin verification panel, selection stage management, and email notification system.",
+      en: "An open recruitment portal with online registration, document upload, an admin verification panel, selection stage management, and email notifications.",
       id: "Portal open recruitment untuk pendaftaran online, unggah dokumen, panel verifikasi admin, manajemen tahap seleksi, dan sistem notifikasi email."
     },
     image: "/projects/open-recruitment.png",
@@ -211,7 +228,7 @@ export const projects: Project[] = [
     title: "Registration Form System for National Unity and Politics Agency",
     category: "Government Web Application",
     description: {
-      en: "Registration information system for public organization and political party administration, document submission, verification workflow, and responsive public access.",
+      en: "A registration information system for public organizations and political parties, covering document submission, a verification workflow, and responsive public access.",
       id: "Sistem informasi pendaftaran untuk administrasi organisasi kemasyarakatan dan partai politik, pengajuan dokumen, alur verifikasi, dan akses publik yang responsif."
     },
     image: "/projects/government-registration.png",

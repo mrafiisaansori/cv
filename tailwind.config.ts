@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,39 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Blue portfolio palette
-        brand: "#2196F3",
-        brandLight: "#90CAF9",
-        brandDark: "#0D47A1",
-        brandTint: "#E3F2FD",
-        violet: "#90CAF9",
-        sky: {
-          DEFAULT: "#90CAF9",
-          700: "#2196F3"
-        },
-        ink: "#0B1220",
-        // legacy aliases -> mapped to current palette for safety
-        navy: "#0B1220",
-        electric: "#2196F3",
-        cyanGlow: "#90CAF9",
-        violetNight: "#0D47A1",
-        accentGreen: "#90CAF9"
+        // One tinted neutral ramp (midnight navy) + one accent.
+        bg: "#060f1e",
+        surface: "#0a1829",
+        raised: "#0e2038",
+        line: "rgba(150,185,235,0.12)",
+        ink: "#e9eff9",
+        soft: "#a3b4cc",
+        mute: "#7388a6",
+        brand: "#1f6feb",
+        brandHi: "#4d94ff"
       },
       fontFamily: {
-        sans: ["var(--font-poppins)", "Poppins", "ui-sans-serif", "system-ui", "sans-serif"]
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"]
       },
-      boxShadow: {
-        brand: "0 14px 40px -12px rgba(33,150,243,0.48)",
-        soft: "0 18px 60px -20px rgba(11,18,32,0.26)"
-      },
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" }
-        }
-      },
-      animation: {
-        marquee: "marquee 36s linear infinite"
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.22, 1, 0.36, 1)"
       }
     }
   },

@@ -28,10 +28,10 @@ export const experiences: Experience[] = [
     workMode: "On-site",
     responsibilities: {
       en: [
-        "Developed and maintained the P-Fuel application, crucial for daily operations at Integrasi Logistik Cipta Solusi.",
-        "Integrated P-Fuel with SAP to ensure accurate financial and inventory data synchronization.",
-        "Streamlined internal processes by connecting P-Fuel with Pelindo E-Office, enhancing administrative efficiency.",
-        "Actively participated in APBS and IHUB Pelindo projects, ensuring smooth data flow between systems."
+        "Developed and maintained P-Fuel, the application Integrasi Logistik Cipta Solusi relies on for its daily operations.",
+        "Connected P-Fuel to SAP so financial and inventory data stay accurate and in sync.",
+        "Connected P-Fuel to Pelindo E-Office, which simplified internal processes and made administration more efficient.",
+        "Worked on the APBS and IHUB Pelindo projects, keeping data flowing smoothly between systems."
       ],
       id: [
         "Mengembangkan dan merawat aplikasi P-Fuel yang menjadi bagian penting dalam operasional harian Integrasi Logistik Cipta Solusi.",
@@ -52,10 +52,10 @@ export const experiences: Experience[] = [
     },
     responsibilities: {
       en: [
-        "Managed the SIAKAD project, enhancing system efficiency for universities across Indonesia.",
-        "Analyzed institutional needs to guide the development team in creating tailored solutions.",
-        "Conducted thorough reviews of existing systems to identify areas for improvement.",
-        "Engaged in research and technology innovation to align the system with user requirements."
+        "Managed the SIAKAD project, which made the system more efficient for universities across Indonesia.",
+        "Analyzed each institution's needs so the development team could build solutions that fit them.",
+        "Reviewed existing systems to find what could be improved.",
+        "Researched new technologies to keep the system in line with what users needed."
       ],
       id: [
         "Mengelola proyek SIAKAD untuk meningkatkan efisiensi sistem bagi perguruan tinggi di Indonesia.",
@@ -76,9 +76,9 @@ export const experiences: Experience[] = [
     },
     responsibilities: {
       en: [
-        "Developed and maintained the SIAKAD project, enhancing system performance and user experience.",
-        "Managed databases and conducted thorough issue analysis, translating findings into effective system designs.",
-        "Implemented regular system updates and bug fixes, ensuring seamless operation and user satisfaction."
+        "Developed and maintained SIAKAD, improving the system's performance and the user experience.",
+        "Managed databases and analyzed issues in depth, then turned the findings into better system designs.",
+        "Rolled out regular updates and bug fixes to keep the system running smoothly for its users."
       ],
       id: [
         "Mengembangkan dan merawat proyek SIAKAD untuk meningkatkan performa sistem dan pengalaman pengguna.",

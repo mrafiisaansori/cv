@@ -1,6 +1,7 @@
 export type SkillCategory = {
   title: string;
   icon: "frontend" | "backend" | "database" | "integration" | "tools" | "soft";
+  // Ordered by weight: the Skills section shows the first few and counts the rest.
   skills: string[];
 };
 
@@ -11,12 +12,12 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       "React.js",
       "Next.js",
-      "JavaScript",
       "TypeScript",
-      "HTML5",
-      "CSS3",
+      "JavaScript",
       "Tailwind CSS",
       "Bootstrap",
+      "HTML5",
+      "CSS3",
       "CoreUI",
       "Responsive Web Design",
       "UI/UX Implementation"
@@ -32,8 +33,8 @@ export const skillCategories: SkillCategory[] = [
       "Golang",
       "ASP.NET Core",
       "RESTful API",
-      "Basic Authentication",
-      "API Integration"
+      "API Integration",
+      "Basic Authentication"
     ]
   },
   {
@@ -54,12 +55,11 @@ export const skillCategories: SkillCategory[] = [
     icon: "integration",
     skills: [
       "SAP Integration",
-      "Pelindo E-Office Integration",
       "API Gateway",
       "Real-time Data Synchronization",
+      "Enterprise System Integration",
       "Financial Data Integration",
-      "Inventory Data Integration",
-      "Enterprise System Integration"
+      "Inventory Data Integration"
     ]
   },
   {
@@ -69,9 +69,9 @@ export const skillCategories: SkillCategory[] = [
       "Git",
       "GitHub",
       "GitLab",
-      "Visual Studio Code",
       "Postman",
       "Docker basic",
+      "Visual Studio Code",
       "Linux basic",
       "Vercel",
       "Xcode basic"
@@ -85,24 +85,9 @@ export const skillCategories: SkillCategory[] = [
       "Problem Solving",
       "Technical Documentation",
       "Team Collaboration",
-      "Stakeholder Communication",
       "Maintenance & Troubleshooting",
+      "Stakeholder Communication",
       "Continuous Learning"
     ]
   }
-];
-
-export const marqueeSkills = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "PHP",
-  "Golang",
-  "PostgreSQL",
-  "MySQL",
-  "SAP Integration",
-  "REST API",
-  "Tailwind CSS",
-  "Docker",
-  "Vercel"
 ];

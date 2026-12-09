@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import Image from "next/image";
 import { profile } from "@/data/profile";
 import { useLanguage } from "./LanguageProvider";
+import MagneticButton from "./MagneticButton";
 import ScrollReveal from "./ScrollReveal";
 
 export default function ContactSection() {
@@ -19,43 +21,41 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="px-4 py-5 sm:py-8">
-      <div className="mx-auto max-w-6xl">
-        <ScrollReveal className="rounded-[2rem] border border-black/[0.06] bg-gradient-to-br from-brand to-violet p-8 text-white shadow-brand sm:p-12">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-white/80">{t.sections.contactEyebrow}</p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-[2.5rem]">
-                {t.sections.contactTitle}
-              </h2>
-            </div>
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-brand shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-50"
-            >
-              {language === "id" ? "Kirim Email" : "Send Email"} <Mail size={16} />
-            </a>
-          </div>
-        </ScrollReveal>
+    <section id="contact" className="relative isolate overflow-hidden pb-48 pt-12 sm:pb-56 sm:pt-16">
+      <Image src="/images/city-night.webp" alt="" fill sizes="100vw" className="-z-20 object-cover object-bottom opacity-90 [mask-image:linear-gradient(to_bottom,transparent,#000_45%)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-bg via-bg/40 to-transparent" />
+      <Image src="/images/circuit.svg" alt="" width={1600} height={900} unoptimized className="absolute left-0 top-0 -z-10 h-full w-3/5 object-cover opacity-30 [mask-image:linear-gradient(to_right,#000,transparent)]" />
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="wrap">
+        <div className="mx-auto max-w-2xl text-center">
+          <ScrollReveal>
+            <p className="font-mono text-[13px] text-brandHi">{t.sections.contactEyebrow}</p>
+          </ScrollReveal>
+          <ScrollReveal delay={0.07}>
+            <h2 className="mt-3 text-[1.75rem] font-medium leading-[1.2] tracking-tight text-ink sm:text-4xl">{t.sections.contactTitle}</h2>
+          </ScrollReveal>
+          <ScrollReveal delay={0.16} className="mt-8">
+            <MagneticButton href={`mailto:${profile.email}`}>
+              {language === "id" ? "Kirim Email" : "Send Email"} <Mail size={16} strokeWidth={1.5} />
+            </MagneticButton>
+          </ScrollReveal>
+        </div>
+
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {contacts.map(({ label, value, href, Icon }, index) => (
-            <ScrollReveal key={label} delay={index * 0.04}>
+            <ScrollReveal key={label} delay={0.2 + index * 0.08}>
               <a
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
-                className="group flex min-h-40 flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-5 transition-colors duration-200 hover:border-brand/30 dark:border-white/[0.08] dark:bg-white/[0.03]"
+                rel="noreferrer"
+                className="lift group flex items-center gap-4 rounded-2xl border border-line bg-bg/70 p-5"
               >
-                <div className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand/10 text-brand dark:bg-brand/15 dark:text-brandLight">
-                    <Icon size={20} />
-                  </span>
-                  <ArrowUpRight size={18} className="text-slate-400 transition group-hover:text-brand dark:text-slate-500 dark:group-hover:text-brandLight" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{label}</p>
-                  <p className="mt-1.5 break-words text-sm font-semibold leading-6 text-slate-800 dark:text-slate-100">{value}</p>
-                </div>
+                <Icon size={22} strokeWidth={1.5} className="flex-none text-brandHi" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13px] text-mute">{label}</span>
+                  <span className="mt-0.5 block break-words text-[15px] text-ink">{value}</span>
+                </span>
+                <ArrowUpRight size={18} strokeWidth={1.5} className="flex-none text-mute transition-colors duration-200 group-hover:text-brandHi" />
               </a>
             </ScrollReveal>
           ))}

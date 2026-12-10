@@ -1,16 +1,9 @@
-// "RI" monogram: a drawn R and a slab I in a thin ring. Same letterforms as app/icon.svg.
+// Brand mark from /logo: a circle split on the diagonal. Same geometry as app/icon.svg.
 export default function Logo({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" aria-hidden className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <circle
-        cx="24"
-        cy="24"
-        r="23.2"
-        strokeWidth="1.2"
-        className="fill-surface stroke-brandHi/45 transition-colors duration-200 group-hover:stroke-brandHi/90"
-      />
-      <path d="M12 33V15h7a4.6 4.6 0 0 1 0 9.2H12M18.5 24.2 24 33" strokeWidth="2.8" className="stroke-ink" />
-      <path d="M31.5 15v18M28 15h7M28 33h7" strokeWidth="2.8" className="stroke-brandHi" />
+    <svg viewBox="2 2 44 44" aria-hidden className={className}>
+      <path d="M38.14 9.86A20 20 0 0 0 9.86 38.14Z" transform="translate(-1.6 -1.6)" fill="#1f6feb" />
+      <path d="M9.86 38.14A20 20 0 0 0 38.14 9.86Z" transform="translate(1.6 1.6)" fill="#8bb9ff" />
     </svg>
   );
 }

@@ -69,9 +69,9 @@ export default function Navbar() {
           href="#home"
           onClick={() => setOpen(false)}
           aria-label={profile.name}
-          className="group block h-10 w-10"
+          className="group block"
         >
-          <Logo className="h-full w-full" />
+          <Logo className="h-10 w-10 transition-transform duration-300 ease-out group-hover:rotate-45" />
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
